@@ -23,7 +23,7 @@
     </header>
 
     <main>
-      <section class="hero">
+      <section class="hero" id="create">
         <div class="hero-pill"><span class="status-dot"></span> 無料で試せる動画生成AI</div>
         <p class="hero-kicker">さあ、思いつくまま</p>
         <h1><span>動画</span>を作ろう！</h1>
@@ -49,9 +49,59 @@
         <p class="external-note" id="prompt-status" aria-live="polite">入力した文章をコピーして、下の動画生成画面で貼り付けます。生成は対応PCのブラウザー内で行われます。</p>
         <div class="examples" id="examples" aria-label="プロンプト例">
           <span class="examples-label">ためしてみる</span>
+          <button type="button" class="example-chip" data-prompt="@キャラクター名 夕焼けの港で振り返る">キャラクター呼び出し例</button>
           <button type="button" class="example-chip" data-prompt="夕焼けの海辺を走る白い犬、映画のような雰囲気">夕焼けの海辺</button>
           <button type="button" class="example-chip" data-prompt="風に揺れる満開の桜、花びらが舞う、やわらかい春の光">満開の桜</button>
           <button type="button" class="example-chip" data-prompt="宇宙をゆっくり漂う小さな宇宙飛行士、色鮮やかな星雲">宇宙の旅</button>
+        </div>
+      </section>
+
+      <section class="character-section" id="characters" aria-labelledby="characters-heading">
+        <div class="section-title">
+          <span class="section-number">C</span>
+          <div>
+            <h2 id="characters-heading">キャラクターを登録</h2>
+            <p>登録後はプロンプト内で <code>@キャラクター名</code> を使えます。</p>
+          </div>
+        </div>
+        <div class="character-layout">
+          <form class="character-form" id="character-form">
+            <div class="character-grid">
+              <label>
+                <span>キャラクター名 <b>必須</b></span>
+                <input id="character-name" required maxlength="30" placeholder="例：パン次郎">
+              </label>
+              <label>
+                <span>見た目・服装 <b>必須</b></span>
+                <input id="character-appearance" required maxlength="300" placeholder="髪、顔、体型、服、持ち物">
+              </label>
+              <label>
+                <span>三面図・多視点の基準</span>
+                <input id="character-views" maxlength="300" placeholder="正面、横、後ろ姿で共通する特徴">
+              </label>
+              <label>
+                <span>性格・振る舞い・癖</span>
+                <input id="character-personality" maxlength="300" placeholder="口調、歩き方、絶対にやらない行動">
+              </label>
+              <label class="character-wide">
+                <span>声・話し方</span>
+                <input id="character-voice" maxlength="300" placeholder="声の高さ、トーン、話す速さ、セリフ例">
+              </label>
+            </div>
+            <div class="character-form-actions">
+              <button type="submit" class="character-save">キャラクターを保存</button>
+              <button type="button" class="character-reset" id="character-reset">入力を消去</button>
+            </div>
+          </form>
+          <aside class="character-list-panel" aria-label="登録済みキャラクター">
+            <div class="character-list-heading">
+              <strong>登録済み</strong>
+              <span id="character-count">0人</span>
+            </div>
+            <div class="character-list" id="character-list">
+              <p class="character-empty">まだキャラクターが登録されていません。</p>
+            </div>
+          </aside>
         </div>
       </section>
 

@@ -2,10 +2,27 @@ const promptForm = document.querySelector("#prompt-form");
 const promptInput = document.querySelector("#prompt");
 const promptStatus = document.querySelector("#prompt-status");
 const durationNote = document.querySelector("#duration-note");
+const copyPromptButton = document.querySelector("#copy-prompt");
+const copyStatus = document.querySelector("#copy-status");
 const demoSection = document.querySelector("#demo-section");
 const demoFrame = document.querySelector("#video-demo");
 const demoStatus = document.querySelector("#demo-status");
 const demoUrl = "https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/";
+
+copyPromptButton.addEventListener("click", async () => {
+  const prompt = promptInput.value.trim();
+  if (!prompt) {
+    copyStatus.textContent = "先に上の入力欄へ動画の内容を書いてください。";
+    promptInput.focus();
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(prompt);
+    copyStatus.textContent = "コピーしました。下の入力欄に貼り付けてください。";
+  } catch {
+    copyStatus.textContent = "自動コピーできませんでした。上の入力欄から文章をコピーしてください。";
+  }
+});
 const savedDuration = localStorage.getItem("video-duration-choice");
 let selectedDuration = ["3", "5", "10", "unlimited"].includes(savedDuration) ? savedDuration : "5";
 

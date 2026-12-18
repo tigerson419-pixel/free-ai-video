@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#fbfaf5">
     <meta name="description" content="ComfyUIへの接続なしで試せる、ブラウザー内AI動画生成デモ。">
     <title>無料AI動画生成 | FRAME STUDIO</title>
-    <link rel="stylesheet" href="./style.css?v=visual-refresh-2">
-    <script src="./app.js?v=visual-refresh-2" defer></script>
+    <link rel="stylesheet" href="./style.css?v=demo-instructions-3">
+    <script src="./app.js?v=demo-instructions-3" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -63,7 +63,21 @@
           </div>
           <a href="https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/" target="_blank" rel="noopener noreferrer">別タブで開く ↗</a>
         </div>
-        <div class="demo-instructions"><strong>次にすること</strong><span>生成画面が開いたら、入力欄に文章を貼り付けて「Generate」を押してください。</span></div>
+        <div class="demo-guide">
+          <div class="guide-heading">
+            <span class="guide-icon" aria-hidden="true">i</span>
+            <div><strong>この画面での作り方</strong><span>生成画面は英語ですが、操作はかんたんです。</span></div>
+          </div>
+          <ol class="guide-steps">
+            <li><span>1</span><p><strong>文章を入力</strong><br>下の画面左側の入力欄を押して、文章を貼り付けます。</p></li>
+            <li><span>2</span><p><strong>生成を開始</strong><br>右側の青い <b class="generate-tag">🚀 Generate</b> を押します。</p></li>
+            <li><span>3</span><p><strong>完成まで待つ</strong><br>動画ができるまで数分お待ちください。</p></li>
+          </ol>
+          <div class="copy-row">
+            <span id="copy-status" aria-live="polite">入力した文章はボタンを押したときにコピーされています。</span>
+            <button type="button" class="copy-button" id="copy-prompt">文章をコピー</button>
+          </div>
+        </div>
         <iframe
           id="video-demo"
           title="WebGPUを使った動画生成デモ"
@@ -72,7 +86,7 @@
           loading="lazy"
           referrerpolicy="no-referrer">
         </iframe>
-        <p class="frame-note">生成画面は外部の無料実験デモです。表示されない場合や404になる場合は、右上の「別タブで開く」を押してください。</p>
+        <p class="frame-note">「Describe the video you want to generate...」は「作りたい動画の内容を入力」、「Generate」は「生成する」という意味です。生成画面は外部の無料実験デモです。表示されない場合は右上の「別タブで開く」を押してください。</p>
       </section>
 
       <section class="how-it-works" id="how-it-works" aria-labelledby="how-heading">

@@ -101,6 +101,9 @@ details[open] > summary::after { content: "−"; }
 .prompt-input { min-height: 131px; }
 .prompt-footer { display: flex; justify-content: space-between; gap: 8px; color: #777b88; font-size: 9px; margin-top: 7px; }
 .prompt-footer span:last-child { white-space: nowrap; font-family: var(--mono); }
+.duration-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.duration-row input { margin-top: 0; }
+.duration-hint { margin-top: 7px; }
 .negative-label { margin-top: 20px; }
 .negative-input { min-height: 62px; }
 .button-primary { width: 100%; height: 46px; margin-top: 23px; padding: 0 15px; color: var(--accent-ink); background: var(--accent); display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 12px; }
@@ -174,5 +177,6 @@ footer > a:last-child { color: #a5a8b2; }
   .result-grid { grid-template-columns: 1fr; }
   .summary-help { display: none; }
   .prompt-footer { font-size: 8px; }
+  .duration-row { gap: 8px; }
   .empty-state { min-height: 190px; text-align: center; padding: 10px; }
 }

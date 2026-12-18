@@ -47,7 +47,7 @@
             <summary><span>ワークフロー設定</span><span class="summary-help">ComfyUI API JSON を貼り付け</span></summary>
             <label class="field-label" for="workflow-json">API形式のワークフロー</label>
             <textarea id="workflow-json" rows="9" spellcheck="false" placeholder='{"1":{"class_type":"...","inputs":{...}}}'></textarea>
-            <p class="hint">ComfyUIの「Save (API Format)」で保存したJSONを貼り付け、テキスト入力欄に <code>{{prompt}}</code> を入れてください。任意で <code>{{negative_prompt}}</code> も使えます。</p>
+            <p class="hint">ComfyUIの「Save (API Format)」で保存したJSONを貼り付け、テキスト入力欄に <code>{{prompt}}</code> を入れてください。長さをワークフローで使うには <code>{{duration_seconds}}</code>・<code>{{frame_count}}</code>・<code>{{fps}}</code> を設定値に使います。</p>
             <div class="details-actions">
               <button id="save-workflow" class="text-button" type="button">設定を保存</button>
               <button id="clear-workflow" class="text-button muted" type="button">消去</button>
@@ -70,13 +70,25 @@
           <textarea id="prompt" class="prompt-input" rows="5" placeholder="例：夕暮れの海岸を歩く白い犬、風に揺れる草、シネマティックな光、ゆっくりとしたカメラワーク"></textarea>
           <div class="prompt-footer"><span>具体的な動き、カメラ、光を加えると効果的です</span><span id="char-count">0 / 1000</span></div>
 
+          <div class="duration-row">
+            <div>
+              <label class="field-label" for="duration-seconds">動画の長さ <span class="required">秒</span></label>
+              <input id="duration-seconds" type="number" min="1" step="1" value="5" inputmode="numeric">
+            </div>
+            <div>
+              <label class="field-label" for="fps">フレームレート <span class="optional">FPS</span></label>
+              <input id="fps" type="number" min="1" step="1" value="16" inputmode="numeric">
+            </div>
+          </div>
+          <p class="hint duration-hint">アプリ側の長さ上限はありません。フレーム数は <span id="frame-count">80</span>（秒数 × FPS）。モデルとPCのメモリが対応できる長さで生成してください。</p>
+
           <label class="field-label negative-label" for="negative-prompt">ネガティブプロンプト <span class="optional">任意</span></label>
           <textarea id="negative-prompt" class="negative-input" rows="2" placeholder="例：ぼやけ、ちらつき、歪んだ形"></textarea>
 
           <button id="generate-button" class="button button-primary" type="button" disabled>
             <span class="generate-icon" aria-hidden="true">✳</span><span id="generate-label">接続して生成</span><span class="button-arrow" aria-hidden="true">↗</span>
           </button>
-          <p class="generation-note">生成時間と品質は、お使いのPC・モデル・ワークフローによって異なります。</p>
+          <p class="generation-note">長さにアプリ側の上限はありません。生成可能な長さはモデル・ワークフロー・PC性能に依存します。</p>
         </section>
       </div>
 
@@ -108,10 +120,10 @@
             <li>ComfyUIを起動します（標準アドレスは <code>http://127.0.0.1:8188</code>）。</li>
             <li>別のPCから接続する場合は、ComfyUI起動オプションに <code>--listen 0.0.0.0 --enable-cors-header *</code> を追加し、ファイアウォールでアクセスを許可してください。信頼できるネットワーク内でのみ使用してください。</li>
             <li>ComfyUIのメニューから「Save (API Format)」を選び、JSONを上の欄に貼り付けます。</li>
-            <li>ワークフロー内のプロンプト入力テキストを <code>{{prompt}}</code> に置き換えます。ネガティブ入力には <code>{{negative_prompt}}</code> を使えます。</li>
+            <li>ワークフロー内のプロンプト入力テキストを <code>{{prompt}}</code> に置き換えます。長さを設定する入力には <code>{{duration_seconds}}</code>、<code>{{frame_count}}</code>（秒数 × FPS）、<code>{{fps}}</code> が使えます。ネガティブ入力には <code>{{negative_prompt}}</code> を使えます。</li>
             <li>このサイトはGitHub PagesなどのHTTPSで公開できます。ブラウザのローカルネットワーク接続確認が表示されたら許可してください。</li>
           </ol>
-          <p class="guide-warning">このサイトは動画モデルをホストしません。ComfyUIと対応する動画モデルが利用者のPCに必要です。無料・無制限の公開GPU生成ではなく、生成時間や本数はPCの性能と空き容量に依存します。</p>
+          <p class="guide-warning">このサイトは動画モデルをホストしません。動画の長さにサイト側の上限はありませんが、長い動画が作れるかはComfyUIのワークフロー、モデルの仕様、PCのメモリ・処理能力に依存します。必要なフレーム数が多い場合は分割生成が必要です。</p>
         </details>
       </section>
     </main>

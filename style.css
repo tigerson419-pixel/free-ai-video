@@ -77,6 +77,10 @@ h1 span { color: #2ab998; }
 .character-use { display: block; max-width: 100%; overflow: hidden; border: 0; background: transparent; color: #138463; font-size: 11px; font-weight: 700; text-overflow: ellipsis; cursor: pointer; }
 .character-item p { margin: 4px 0 0; color: #82918d; font-size: 9px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .character-delete { position: absolute; right: 7px; top: 9px; border: 0; background: transparent; color: #a17f7f; font-size: 9px; cursor: pointer; }
+.character-summary { margin-top: 12px; padding: 11px 13px; border: 1px solid #cfe9de; border-radius: 9px; background: #f5fbf8; }
+.character-summary[hidden] { display: none; }
+.character-summary > strong { color: #1b715b; font-size: 10px; }
+.character-summary pre { margin: 7px 0 0; white-space: pre-wrap; color: #60756d; font: 10px/1.7 var(--font); }
 .examples-label { margin-right: 3px; color: #82928d; font-size: 11px; }
 .example-chip { padding: 9px 14px; border: 1px solid #edf0ed; border-radius: 999px; background: #fff; color: #52635d; box-shadow: 0 5px 16px rgba(36,67,55,.055); font-size: 11px; cursor: pointer; transition: .15s ease; }
 .example-chip:hover { border-color: #a9e3d3; color: var(--green-dark); transform: translateY(-1px); }

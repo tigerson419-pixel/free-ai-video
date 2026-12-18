@@ -17,6 +17,8 @@ const characterPersonality = document.querySelector("#character-personality");
 const characterVoice = document.querySelector("#character-voice");
 const characterList = document.querySelector("#character-list");
 const characterCount = document.querySelector("#character-count");
+const characterSummary = document.querySelector("#character-summary");
+const characterSummaryText = document.querySelector("#character-summary-text");
 
 function loadCharacters() {
   try {
@@ -30,7 +32,28 @@ function saveCharacters(characters) {
   localStorage.setItem("frame-studio.characters", JSON.stringify(characters));
 }
 
+const starterCharacters = [
+  {
+    name: "神崎蓮",
+    appearance: "日本人の成人男性。黒髪の短髪、引き締まった体格、黒または濃灰色の実用的な作戦服、左肩に目立たない傷跡、シーンを通じて持ち手は弾1発のハンドガン",
+    views: "正面・横・後ろ姿でも短髪、引き締まった体格、黒灰色の作戦服、手持ちハンドガンを同一人物として維持",
+    personality: "冷静沈着、無駄口を減らす、体術に優れる元特殊部隊工作員、焦りや恐怖を表情に出しにくい",
+    voice: "低めから中くらいの落ち着いた声、間を置いた低速の台詞、短く簡潔に話す"
+  },
+  {
+    name: "黒沢陣",
+    appearance: "日本人の成人男性。黒または濃茶色の短髪、均整の取れた長身、黒または濃紺の暗殺者風コート、サバイバルナイフを常に携行",
+    views: "正面・横・後ろ姿でも短髪、長身、黒系コート、サバイバルナイフを同一人物として維持",
+    personality: "不敵で余裕のある元相棒兼暗殺者、相手を挑発する、冷酷だが約束を守る、組織を裏切った経緯を持つ",
+    voice: "低めで落ち着いた声、ゆっくり挑発的に話す、笑みを含んだ低い声"
+  }
+];
+
 let characters = loadCharacters();
+if (!characters.length) {
+  characters = starterCharacters;
+  saveCharacters(characters);
+}
 
 function escapeHtml(value) {
   return String(value)
@@ -65,6 +88,14 @@ function renderCharacters() {
       characters = characters.filter((character) => character.name !== button.dataset.delete);
       saveCharacters(characters);
       renderCharacters();
+
+      function updateCharacterSummary() {
+        const summary = buildCharacterSummary(promptInput.value);
+        characterSummary.hidden = !summary;
+        characterSummaryText.textContent = summary;
+      }
+
+      promptInput.addEventListener("input", updateCharacterSummary);
     });
   });
 }
@@ -98,24 +129,34 @@ function findMentionedCharacters(prompt) {
 
 function buildEnhancedPrompt(prompt) {
   const mentioned = findMentionedCharacters(prompt);
-  if (!mentioned.length) return prompt;
+  let scene = prompt.trim();
+  mentioned.forEach((character) => {
+    scene = scene.replace(new RegExp(`(^|[^\\\\w])@${character.name.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}(?!\\\\w)`, "gu"), "$1");
+  });
+  scene = scene.replace(/\s+/g, " ").trim();
 
-  const fixedBlocks = mentioned.map((character) => [
-    `キャラクター名：${character.name}`,
-    `外見・服装（不変）：${character.appearance || "指定なし"}`,
-    `三面図・多視点の基準（不変）：${character.views || "正面・横・後ろ姿を同一人物として維持"}`,
-    `性格・振る舞い・癖（不変）：${character.personality || "指定なし"}`,
-    `声・話し方（不変）：${character.voice || "指定なし"}`
-  ].join(" / ")).join("\n");
+  if (!mentioned.length) {
+    return `${scene}; clear subject; one simple action; fixed 8-frame short shot; simple background; stable lighting; no scene changes; no metaphors.`;
+  }
 
-  return [
-    "固定ブロック（キャラクター設定を絶対に維持）",
-    fixedBlocks,
-    "変動ブロック（今回のシーンのみ）",
-    prompt,
-    "厳密な生成指示：曖昧な比喩で固定要素を変更せず、外見・服装・体型・顔・声・性格を全カットで一貫させる。カメラや背景が変わっても登場人物を別人にしない。",
-    "英語で、自然で具体的な動画生成プロンプトに変換して、画像からビデオフレームを生成してください。"
-  ].join("\n\n");
+  const subject = mentioned.map((character) => {
+    const fixedAppearance = character.appearance || "specified appearance and clothing";
+    return `${character.name}, fixed appearance: ${fixedAppearance}`;
+  }).join("; ");
+
+  return `Subject & fixed appearance: ${subject}. Action & movement: ${scene || "remain still while facing forward"}. Camera: one continuous short close-to-medium shot, slow and stable. Background & lighting: simple, clearly visible, consistent lighting. Quality & consistency: 8-frame short video only, one clear motion, no camera cuts, no scene changes, preserve the same faces, hairstyles, clothing, body proportions, props, and character personalities; no ambiguous metaphors.`;
+}
+
+function buildCharacterSummary(prompt) {
+  const mentioned = findMentionedCharacters(prompt);
+  if (!mentioned.length) return "";
+  return mentioned.map((character) => [
+    `【${character.name}】`,
+    `外見・服装：${character.appearance || "未登録"}`,
+    `多視点基準：${character.views || "正面・横・後ろ姿を同一人物として維持"}`,
+    `性格・振る舞い：${character.personality || "未登録"}`,
+    `声・話し方：${character.voice || "未登録"}`
+  ].join(" ／ ")).join("\n");
 }
 
 renderCharacters();
@@ -127,6 +168,7 @@ copyPromptButton.addEventListener("click", async () => {
     promptInput.focus();
     return;
   }
+  updateCharacterSummary();
   try {
     await navigator.clipboard.writeText(buildEnhancedPrompt(prompt));
     copyStatus.textContent = "コピーしました。下の入力欄に貼り付けてください。";
@@ -173,6 +215,7 @@ promptForm.addEventListener("submit", async (event) => {
     promptInput.focus();
     return;
   }
+  updateCharacterSummary();
 
   let copied = false;
   const enhancedPrompt = buildEnhancedPrompt(prompt);

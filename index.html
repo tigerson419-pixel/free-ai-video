@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#11131a">
     <meta name="description" content="ComfyUI不要。WebGPU対応ブラウザーで試すAI動画生成デモ。">
     <title>FRAME/STUDIO — Browser Video AI</title>
-    <link rel="stylesheet" href="./style.css">
-    <script src="./app.js" defer></script>
+    <link rel="stylesheet" href="./style.css?v=button-fallback-1">
+    <script src="./app.js?v=button-fallback-1" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -31,9 +31,9 @@
           </div>
           <span class="gpu-indicator" aria-hidden="true"></span>
         </div>
-        <button class="button button-primary" id="start-demo" type="button">
+        <a class="button button-primary" id="start-demo" href="https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/" target="_blank" rel="noopener noreferrer">
           <span>このページで動画生成を始める</span><span class="button-arrow" aria-hidden="true">↓</span>
-        </button>
+        </a>
         <p class="external-note">ComfyUI接続は不要です。生成にはWebGPU対応GPUが必要で、初回はモデルの読み込みに時間がかかります。</p>
       </section>
 

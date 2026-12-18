@@ -6,15 +6,18 @@ const demoSection = document.querySelector("#demo-section");
 const demoFrame = document.querySelector("#video-demo");
 const demoStatus = document.querySelector("#demo-status");
 
-startDemoButton.addEventListener("click", () => {
+startDemoButton.addEventListener("click", (event) => {
+  event.preventDefault();
   demoSection.hidden = false;
-  startDemoButton.disabled = true;
   startDemoButton.querySelector("span").textContent = "動画生成デモを読み込み中…";
   demoStatus.textContent = "WebGPUデモを読み込んでいます。初回はモデルのダウンロードに1〜2分かかる場合があります。";
-  demoFrame.src = "https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/";
-  demoFrame.addEventListener("load", () => {
-    demoStatus.textContent = "読み込みを開始しました。表示されない場合は「別タブで開く」をお試しください。";
-  }, { once: true });
+  if (demoFrame.dataset.loaded !== "true") {
+    demoFrame.addEventListener("load", () => {
+      demoStatus.textContent = "読み込みを開始しました。表示されない場合は「別タブで開く」をお試しください。";
+    }, { once: true });
+    demoFrame.src = startDemoButton.href;
+    demoFrame.dataset.loaded = "true";
+  }
   demoSection.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 

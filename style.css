@@ -38,14 +38,21 @@ h1 span { color: #2ab998; }
 .prompt-box:focus-within { border-color: #6bcdb0; box-shadow: 0 0 0 4px rgba(16,183,139,.09); }
 .prompt-box textarea { display: block; width: 100%; min-height: 73px; padding: 5px 2px; border: 0; outline: 0; resize: vertical; background: transparent; color: #193f37; font-size: 14px; line-height: 1.7; }
 .prompt-box textarea::placeholder { color: #a4b2ad; }
+.duration-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 5px 2px 11px; }
+.duration-label { margin-right: 3px; color: #83938d; font-size: 11px; }
+.duration-option { min-height: 29px; padding: 0 11px; border: 1px solid #e3ebe7; border-radius: 999px; background: #fff; color: #60736c; font-size: 10px; cursor: pointer; transition: .15s ease; }
+.duration-option:hover { border-color: #9cddc8; color: var(--green-dark); }
+.duration-option.is-selected { border-color: var(--green); background: #e8f8f2; color: #087c62; font-weight: 700; box-shadow: inset 0 0 0 1px var(--green); }
 .prompt-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .prompt-tip { color: #9aa8a3; font-size: 11px; }
 .button { min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; font: 700 12px var(--font); cursor: pointer; }
 .button-primary { display: inline-flex; align-items: center; justify-content: center; gap: 13px; color: white; background: linear-gradient(105deg, #39cd73, #19b8bd); box-shadow: 0 5px 12px rgba(31,188,144,.15); transition: transform .16s, filter .16s; }
 .button-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
 .button-primary:focus-visible, .example-chip:focus-visible, a:focus-visible { outline: 3px solid rgba(16,183,139,.35); outline-offset: 3px; }
+.duration-option:focus-visible { outline: 3px solid rgba(16,183,139,.3); outline-offset: 2px; }
 .button-arrow { font-size: 17px; font-weight: 400; }
 .external-note { max-width: 720px; margin: 10px auto 0; color: #80928c; font-size: 10px; line-height: 1.7; text-align: left; }
+.external-note + .external-note { margin-top: 5px; }
 .examples { max-width: 850px; margin: 25px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; }
 .examples-label { margin-right: 3px; color: #82928d; font-size: 11px; }
 .example-chip { padding: 9px 14px; border: 1px solid #edf0ed; border-radius: 999px; background: #fff; color: #52635d; box-shadow: 0 5px 16px rgba(36,67,55,.055); font-size: 11px; cursor: pointer; transition: .15s ease; }

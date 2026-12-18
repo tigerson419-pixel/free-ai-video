@@ -31,6 +31,13 @@
         <form class="prompt-box" id="prompt-form">
           <label class="sr-only" for="prompt">作りたい動画の内容</label>
           <textarea id="prompt" rows="3" maxlength="500" placeholder="作りたい動画の内容を入力してください&#10;例：夕焼けの海辺を走る白い犬、映画のような雰囲気"></textarea>
+          <div class="duration-picker" role="group" aria-labelledby="duration-label">
+            <span class="duration-label" id="duration-label">動画の長さ</span>
+            <button type="button" class="duration-option" data-duration="3">3秒</button>
+            <button type="button" class="duration-option is-selected" data-duration="5" aria-pressed="true">5秒</button>
+            <button type="button" class="duration-option" data-duration="10">10秒</button>
+            <button type="button" class="duration-option" data-duration="unlimited" aria-pressed="false">無制限</button>
+          </div>
           <div class="prompt-actions">
             <span class="prompt-tip"><span aria-hidden="true">✎</span> 具体的に書くとイメージが伝わりやすくなります</span>
             <button class="button button-primary" id="start-demo" type="submit">
@@ -38,6 +45,7 @@
             </button>
           </div>
         </form>
+        <p class="external-note" id="duration-note">※長さは希望設定です。現在のデモは8フレーム固定で、選択した秒数は反映されません。「無制限」も未対応です。</p>
         <p class="external-note" id="prompt-status" aria-live="polite">入力した文章をコピーして、下の動画生成画面で貼り付けます。生成は対応PCのブラウザー内で行われます。</p>
         <div class="examples" id="examples" aria-label="プロンプト例">
           <span class="examples-label">ためしてみる</span>

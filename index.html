@@ -31,10 +31,26 @@
           </div>
           <span class="gpu-indicator" aria-hidden="true"></span>
         </div>
-        <a class="button button-primary" href="https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/" target="_blank" rel="noopener noreferrer">
-          <span>ブラウザー生成デモを開く</span><span class="button-arrow" aria-hidden="true">↗</span>
-        </a>
-        <p class="external-note">別サイトの実験デモに移動します。初回はモデルの読み込みに時間がかかります。</p>
+        <button class="button button-primary" id="start-demo" type="button">
+          <span>このページで動画生成を始める</span><span class="button-arrow" aria-hidden="true">↓</span>
+        </button>
+        <p class="external-note">ComfyUI接続は不要です。生成にはWebGPU対応GPUが必要で、初回はモデルの読み込みに時間がかかります。</p>
+      </section>
+
+      <section class="demo-section" id="demo-section" hidden aria-labelledby="demo-heading">
+        <div class="demo-heading">
+          <div><h2 id="demo-heading">ブラウザー内動画生成</h2><p id="demo-status" aria-live="polite">WebGPUデモを読み込んでいます…</p></div>
+          <a href="https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/" target="_blank" rel="noopener noreferrer">別タブで開く ↗</a>
+        </div>
+        <iframe
+          id="video-demo"
+          title="WebGPUを使った動画生成デモ"
+          allow="webgpu; fullscreen"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer">
+        </iframe>
+        <p class="frame-note">動画生成はブラウザー内のGPUで実行されます。モデル取得とデモ画面は第三者の提供元を利用します。画面が表示されない場合は「別タブで開く」をお試しください。</p>
       </section>
 
       <section class="details-grid" aria-label="動作条件と制限">

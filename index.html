@@ -3,45 +3,59 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#11131a">
-    <meta name="description" content="ComfyUI不要。WebGPU対応ブラウザーで試すAI動画生成デモ。">
-    <title>FRAME/STUDIO — Browser Video AI</title>
-    <link rel="stylesheet" href="./style.css?v=button-fallback-1">
-    <script src="./app.js?v=button-fallback-1" defer></script>
+    <meta name="theme-color" content="#fbfaf5">
+    <meta name="description" content="ComfyUIへの接続なしで試せる、ブラウザー内AI動画生成デモ。">
+    <title>無料AI動画生成 | FRAME STUDIO</title>
+    <link rel="stylesheet" href="./style.css?v=visual-refresh-2">
+    <script src="./app.js?v=visual-refresh-2" defer></script>
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href="./" aria-label="Frame Studio ホーム">
-        <span class="brand-mark">F</span>
-        <span>FRAME<span class="brand-light">/STUDIO</span></span>
+        <span class="brand-mark" aria-hidden="true">◉</span>
+        <span>Frame<span class="brand-light">Studio</span></span>
       </a>
-      <span class="mode-badge"><span class="status-dot"></span> BROWSER GPU MODE</span>
+      <nav class="top-nav" aria-label="ページ内メニュー">
+        <a href="#examples">プロンプト例</a>
+        <a href="#how-it-works">使い方</a>
+        <a class="nav-cta" href="#create">無料で試す</a>
+      </nav>
     </header>
 
     <main>
       <section class="hero">
-        <div class="eyebrow"><span class="eyebrow-line"></span> NO COMFYUI · NO API KEY · WEBGPU</div>
-        <h1>動画生成を、<span>ブラウザーで。</span></h1>
-        <p>ComfyUIへのローカル接続は不要です。WebGPU対応ブラウザーのGPUを使う<br class="desktop-break">実験的なテキスト動画生成デモをお試しいただけます。</p>
-        <div class="gpu-card" id="gpu-card" data-state="checking" aria-live="polite">
-          <span class="gpu-icon" aria-hidden="true">▦</span>
-          <div class="gpu-copy">
-            <strong id="gpu-title">ブラウザーのGPU対応を確認中…</strong>
-            <p id="gpu-detail">この確認ではモデルのダウンロードや生成は行いません。</p>
+        <div class="hero-pill"><span class="status-dot"></span> 無料で試せる動画生成AI</div>
+        <p class="hero-kicker">さあ、思いつくまま</p>
+        <h1><span>動画</span>を作ろう！</h1>
+        <p class="hero-description">作りたい動画を言葉にするだけ。ComfyUIの設定やローカル接続は必要ありません。</p>
+        <form class="prompt-box" id="prompt-form">
+          <label class="sr-only" for="prompt">作りたい動画の内容</label>
+          <textarea id="prompt" rows="3" maxlength="500" placeholder="作りたい動画の内容を入力してください&#10;例：夕焼けの海辺を走る白い犬、映画のような雰囲気"></textarea>
+          <div class="prompt-actions">
+            <span class="prompt-tip"><span aria-hidden="true">✎</span> 具体的に書くとイメージが伝わりやすくなります</span>
+            <button class="button button-primary" id="start-demo" type="submit">
+              <span>無料で動画を作る</span><span class="button-arrow" aria-hidden="true">→</span>
+            </button>
           </div>
-          <span class="gpu-indicator" aria-hidden="true"></span>
+        </form>
+        <p class="external-note" id="prompt-status" aria-live="polite">入力した文章をコピーして、下の動画生成画面で貼り付けます。生成は対応PCのブラウザー内で行われます。</p>
+        <div class="examples" id="examples" aria-label="プロンプト例">
+          <span class="examples-label">ためしてみる</span>
+          <button type="button" class="example-chip" data-prompt="夕焼けの海辺を走る白い犬、映画のような雰囲気">夕焼けの海辺</button>
+          <button type="button" class="example-chip" data-prompt="風に揺れる満開の桜、花びらが舞う、やわらかい春の光">満開の桜</button>
+          <button type="button" class="example-chip" data-prompt="宇宙をゆっくり漂う小さな宇宙飛行士、色鮮やかな星雲">宇宙の旅</button>
         </div>
-        <a class="button button-primary" id="start-demo" href="https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/" target="_blank" rel="noopener noreferrer">
-          <span>このページで動画生成を始める</span><span class="button-arrow" aria-hidden="true">↓</span>
-        </a>
-        <p class="external-note">ComfyUI接続は不要です。生成にはWebGPU対応GPUが必要で、初回はモデルの読み込みに時間がかかります。</p>
       </section>
 
-      <section class="demo-section" id="demo-section" hidden aria-labelledby="demo-heading">
+      <section class="demo-section" id="demo-section" aria-labelledby="demo-heading">
         <div class="demo-heading">
-          <div><h2 id="demo-heading">ブラウザー内動画生成</h2><p id="demo-status" aria-live="polite">WebGPUデモを読み込んでいます…</p></div>
+          <div class="section-title">
+            <span class="section-number">01</span>
+            <div><h2 id="demo-heading">動画を生成する</h2><p id="demo-status" aria-live="polite">「無料で動画を作る」を押すと、入力文をコピーして生成画面を開きます。</p></div>
+          </div>
           <a href="https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/" target="_blank" rel="noopener noreferrer">別タブで開く ↗</a>
         </div>
+        <div class="demo-instructions"><strong>次にすること</strong><span>生成画面が開いたら、入力欄に文章を貼り付けて「Generate」を押してください。</span></div>
         <iframe
           id="video-demo"
           title="WebGPUを使った動画生成デモ"
@@ -50,17 +64,29 @@
           loading="lazy"
           referrerpolicy="no-referrer">
         </iframe>
-        <p class="frame-note">動画生成はブラウザー内のGPUで実行されます。モデル取得とデモ画面は第三者の提供元を利用します。画面が表示されない場合は「別タブで開く」をお試しください。</p>
+        <p class="frame-note">生成画面は外部の無料実験デモです。表示されない場合や404になる場合は、右上の「別タブで開く」を押してください。</p>
+      </section>
+
+      <section class="how-it-works" id="how-it-works" aria-labelledby="how-heading">
+        <div class="section-title">
+          <span class="section-number">02</span>
+          <div><h2 id="how-heading">かんたん3ステップ</h2><p>ComfyUIのインストールやPCへの接続設定はいりません。</p></div>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span>1</span><h3>動画のイメージを書く</h3><p>上の入力欄に、作りたい場面や動きを入力します。</p></article>
+          <article class="step-card"><span>2</span><h3>生成画面を開く</h3><p>ボタンを押すと入力文をコピーして、動画生成画面へ進みます。</p></article>
+          <article class="step-card"><span>3</span><h3>貼り付けて生成</h3><p>生成画面の入力欄に貼り付けて「Generate」を押します。</p></article>
+        </div>
       </section>
 
       <section class="details-grid" aria-label="動作条件と制限">
         <article class="info-card">
-          <span class="card-index">01 — 動作環境</span>
-          <h2>WebGPU対応のPCが必要</h2>
-          <p>ChromeまたはEdgeの新しいバージョンと、WebGPUを利用できるGPUが必要です。GPUやドライバー、ブラウザー設定によっては動作しません。</p>
+          <span class="card-index">01 — 使う前に</span>
+          <h2>パソコンでお試しください</h2>
+          <p>ChromeまたはEdgeの最新版と、対応するGPUが必要です。スマートフォンや古いパソコンでは動かないことがあります。</p>
         </article>
         <article class="info-card">
-          <span class="card-index">02 — 生成時間</span>
+          <span class="card-index">02 — できあがるまで</span>
           <h2>高性能GPU向け</h2>
           <p>公開デモの説明では、RTX 5070 Ti搭載ノートPCで8フレームの生成に約8〜10分。モデルの初回読み込みにも約1〜2分かかるとされています。端末により大きく異なります。</p>
         </article>

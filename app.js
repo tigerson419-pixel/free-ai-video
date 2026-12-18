@@ -1,45 +1,52 @@
-const gpuTitle = document.querySelector("#gpu-title");
-const gpuDetail = document.querySelector("#gpu-detail");
-const gpuCard = document.querySelector("#gpu-card");
-const startDemoButton = document.querySelector("#start-demo");
+const promptForm = document.querySelector("#prompt-form");
+const promptInput = document.querySelector("#prompt");
+const promptStatus = document.querySelector("#prompt-status");
 const demoSection = document.querySelector("#demo-section");
 const demoFrame = document.querySelector("#video-demo");
 const demoStatus = document.querySelector("#demo-status");
+const demoUrl = "https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/";
 
-startDemoButton.addEventListener("click", (event) => {
-  event.preventDefault();
-  demoSection.hidden = false;
-  startDemoButton.querySelector("span").textContent = "動画生成デモを読み込み中…";
-  demoStatus.textContent = "WebGPUデモを読み込んでいます。初回はモデルのダウンロードに1〜2分かかる場合があります。";
-  if (demoFrame.dataset.loaded !== "true") {
-    demoFrame.addEventListener("load", () => {
-      demoStatus.textContent = "読み込みを開始しました。表示されない場合は「別タブで開く」をお試しください。";
-    }, { once: true });
-    demoFrame.src = startDemoButton.href;
-    demoFrame.dataset.loaded = "true";
-  }
-  demoSection.scrollIntoView({ behavior: "smooth", block: "start" });
+document.querySelectorAll(".example-chip").forEach((button) => {
+  button.addEventListener("click", () => {
+    promptInput.value = button.dataset.prompt || "";
+    promptInput.focus();
+  });
 });
 
-async function checkWebGpu() {
-  if (!("gpu" in navigator)) {
-    gpuCard.dataset.state = "unsupported";
-    gpuTitle.textContent = "このブラウザーではWebGPUを確認できません";
-    gpuDetail.textContent = "ChromeまたはEdgeの最新版で再度お試しください。ブラウザーとOS、GPUドライバーがWebGPUに対応している必要があります。";
+promptForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const prompt = promptInput.value.trim();
+  if (!prompt) {
+    promptStatus.textContent = "作りたい動画の内容を入力してください。";
+    promptInput.focus();
     return;
   }
 
+  let copied = false;
   try {
-    const adapter = await navigator.gpu.requestAdapter();
-    if (!adapter) throw new Error("WebGPU adapter unavailable");
-    gpuCard.dataset.state = "supported";
-    gpuTitle.textContent = "WebGPU対応GPUを検出しました";
-    gpuDetail.textContent = "生成できることを保証するものではありません。モデルの読み込み時にGPUメモリ不足となる場合があります。";
+    await navigator.clipboard.writeText(prompt);
+    copied = true;
   } catch {
-    gpuCard.dataset.state = "unsupported";
-    gpuTitle.textContent = "利用できるWebGPUが見つかりません";
-    gpuDetail.textContent = "対応ブラウザー、GPUドライバー、ブラウザーのハードウェアアクセラレーション設定をご確認ください。";
+    copied = false;
   }
-}
 
-checkWebGpu();
+  demoSection.hidden = false;
+  demoStatus.textContent = copied
+    ? "入力文をコピーしました。生成画面に貼り付けてください。"
+    : "入力文を選択してコピーし、生成画面に貼り付けてください。";
+  promptStatus.textContent = copied
+    ? "入力文をコピーしました。生成画面に貼り付けて「Generate」を押してください。"
+    : "自動コピーできませんでした。入力文をコピーして、生成画面に貼り付けてください。";
+
+  if (demoFrame.dataset.loaded !== "true") {
+    demoFrame.src = demoUrl;
+    demoFrame.dataset.loaded = "true";
+    demoFrame.addEventListener("load", () => {
+      demoStatus.textContent = copied
+        ? "生成画面を開きました。入力欄に貼り付けて「Generate」を押してください。"
+        : "生成画面を開きました。入力文をコピーして貼り付けてください。";
+    }, { once: true });
+  }
+
+  demoSection.scrollIntoView({ behavior: "smooth", block: "start" });
+});

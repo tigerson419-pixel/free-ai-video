@@ -4,132 +4,67 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#11131a">
-    <meta name="description" content="あなたのPCで動く無料のAI動画生成フロントエンド。ComfyUIに接続して動画を生成します。">
-    <title>Free AI Video Studio</title>
+    <meta name="description" content="ComfyUI不要。WebGPU対応ブラウザーで試すAI動画生成デモ。">
+    <title>FRAME/STUDIO — Browser Video AI</title>
     <link rel="stylesheet" href="./style.css">
     <script src="./app.js" defer></script>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Free AI Video Studio ホーム">
+      <a class="brand" href="./" aria-label="Frame Studio ホーム">
         <span class="brand-mark">F</span>
         <span>FRAME<span class="brand-light">/STUDIO</span></span>
       </a>
-      <div class="topbar-right">
-        <span class="local-note"><span class="lock-icon" aria-hidden="true">⌑</span> 生成はあなたのPCで実行</span>
-        <span class="connection-badge" id="connection-badge"><span class="status-dot"></span><span id="connection-label">未接続</span></span>
-      </div>
+      <span class="mode-badge"><span class="status-dot"></span> BROWSER GPU MODE</span>
     </header>
 
     <main>
       <section class="hero">
-        <div class="eyebrow"><span class="eyebrow-line"></span> FREE · OPEN SOURCE · LOCAL GPU</div>
-        <h1>想像を、<span>映像に。</span></h1>
-        <p>あなたのPCのComfyUIにつないで、AI動画を生成。<br class="desktop-break">クラウドへのアップロードや生成料金はありません。</p>
-        <div class="hero-meta"><span>01 — 接続</span><span>02 — プロンプト</span><span>03 — 生成</span></div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> NO COMFYUI · NO API KEY · WEBGPU</div>
+        <h1>動画生成を、<span>ブラウザーで。</span></h1>
+        <p>ComfyUIへのローカル接続は不要です。WebGPU対応ブラウザーのGPUを使う<br class="desktop-break">実験的なテキスト動画生成デモをお試しいただけます。</p>
+        <div class="gpu-card" id="gpu-card" data-state="checking" aria-live="polite">
+          <span class="gpu-icon" aria-hidden="true">▦</span>
+          <div class="gpu-copy">
+            <strong id="gpu-title">ブラウザーのGPU対応を確認中…</strong>
+            <p id="gpu-detail">この確認ではモデルのダウンロードや生成は行いません。</p>
+          </div>
+          <span class="gpu-indicator" aria-hidden="true"></span>
+        </div>
+        <a class="button button-primary" href="https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/" target="_blank" rel="noopener noreferrer">
+          <span>ブラウザー生成デモを開く</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="external-note">別サイトの実験デモに移動します。初回はモデルの読み込みに時間がかかります。</p>
       </section>
 
-      <div class="workspace">
-        <section class="panel setup-panel" aria-labelledby="setup-title">
-          <div class="panel-heading">
-            <div class="step-number">01</div>
-            <div><h2 id="setup-title">ローカル接続</h2><p>ComfyUIを起動して接続してください</p></div>
-          </div>
-
-          <label class="field-label" for="server-url">ComfyUI アドレス</label>
-          <div class="connect-row">
-            <input id="server-url" type="url" value="http://127.0.0.1:8188" spellcheck="false" autocomplete="url">
-            <button id="connect-button" class="button button-secondary" type="button">接続</button>
-          </div>
-          <p class="hint" id="connection-help">ComfyUIをCORS有効で起動し、ブラウザのローカルネットワーク接続を許可してください。</p>
-
-          <details class="workflow-details">
-            <summary><span>ワークフロー設定</span><span class="summary-help">ComfyUI API JSON を貼り付け</span></summary>
-            <label class="field-label" for="workflow-json">API形式のワークフロー</label>
-            <textarea id="workflow-json" rows="9" spellcheck="false" placeholder='{"1":{"class_type":"...","inputs":{...}}}'></textarea>
-            <p class="hint">ComfyUIの「Save (API Format)」で保存したJSONを貼り付け、テキスト入力欄に <code>{{prompt}}</code> を入れてください。長さをワークフローで使うには <code>{{duration_seconds}}</code>・<code>{{frame_count}}</code>・<code>{{fps}}</code> を設定値に使います。</p>
-            <div class="details-actions">
-              <button id="save-workflow" class="text-button" type="button">設定を保存</button>
-              <button id="clear-workflow" class="text-button muted" type="button">消去</button>
-            </div>
-          </details>
-
-          <div class="privacy-card">
-            <span class="privacy-icon" aria-hidden="true">◇</span>
-            <div><strong>プライバシーを守ります</strong><p>プロンプトとワークフローはこのブラウザ内に保存されます。動画生成は接続先のPCで行います。</p></div>
-          </div>
-        </section>
-
-        <section class="panel prompt-panel" aria-labelledby="prompt-title">
-          <div class="panel-heading">
-            <div class="step-number">02</div>
-            <div><h2 id="prompt-title">動画をデザイン</h2><p>シーンを言葉で描写してください</p></div>
-          </div>
-
-          <label class="field-label" for="prompt">プロンプト <span class="required">必須</span></label>
-          <textarea id="prompt" class="prompt-input" rows="5" placeholder="例：夕暮れの海岸を歩く白い犬、風に揺れる草、シネマティックな光、ゆっくりとしたカメラワーク"></textarea>
-          <div class="prompt-footer"><span>具体的な動き、カメラ、光を加えると効果的です</span><span id="char-count">0 / 1000</span></div>
-
-          <div class="duration-row">
-            <div>
-              <label class="field-label" for="duration-seconds">動画の長さ <span class="required">秒</span></label>
-              <input id="duration-seconds" type="number" min="1" step="1" value="5" inputmode="numeric">
-            </div>
-            <div>
-              <label class="field-label" for="fps">フレームレート <span class="optional">FPS</span></label>
-              <input id="fps" type="number" min="1" step="1" value="16" inputmode="numeric">
-            </div>
-          </div>
-          <p class="hint duration-hint">アプリ側の長さ上限はありません。フレーム数は <span id="frame-count">80</span>（秒数 × FPS）。モデルとPCのメモリが対応できる長さで生成してください。</p>
-
-          <label class="field-label negative-label" for="negative-prompt">ネガティブプロンプト <span class="optional">任意</span></label>
-          <textarea id="negative-prompt" class="negative-input" rows="2" placeholder="例：ぼやけ、ちらつき、歪んだ形"></textarea>
-
-          <button id="generate-button" class="button button-primary" type="button" disabled>
-            <span class="generate-icon" aria-hidden="true">✳</span><span id="generate-label">接続して生成</span><span class="button-arrow" aria-hidden="true">↗</span>
-          </button>
-          <p class="generation-note">長さにアプリ側の上限はありません。生成可能な長さはモデル・ワークフロー・PC性能に依存します。</p>
-        </section>
-      </div>
-
-      <section class="results-section" aria-labelledby="results-title">
-        <div class="results-heading">
-          <div class="step-number">03</div>
-          <div><h2 id="results-title">生成結果</h2><p id="result-status">生成した動画がここに表示されます</p></div>
-          <span class="result-count" id="result-count">0 件</span>
-        </div>
-        <div class="result-grid" id="result-grid">
-          <div class="empty-state" id="empty-state">
-            <div class="empty-art" aria-hidden="true"><span></span><span></span><span></span><b>▶</b></div>
-            <p>あなたの最初の映像を作りましょう</p>
-            <span>ComfyUIに接続して、プロンプトを入力してください</span>
-          </div>
-        </div>
+      <section class="details-grid" aria-label="動作条件と制限">
+        <article class="info-card">
+          <span class="card-index">01 — 動作環境</span>
+          <h2>WebGPU対応のPCが必要</h2>
+          <p>ChromeまたはEdgeの新しいバージョンと、WebGPUを利用できるGPUが必要です。GPUやドライバー、ブラウザー設定によっては動作しません。</p>
+        </article>
+        <article class="info-card">
+          <span class="card-index">02 — 生成時間</span>
+          <h2>高性能GPU向け</h2>
+          <p>公開デモの説明では、RTX 5070 Ti搭載ノートPCで8フレームの生成に約8〜10分。モデルの初回読み込みにも約1〜2分かかるとされています。端末により大きく異なります。</p>
+        </article>
+        <article class="info-card">
+          <span class="card-index">03 — 動画の長さ</span>
+          <h2>現在は8フレーム固定</h2>
+          <p>このデモは短い8フレーム動画を生成する実験です。長さ無制限ではなく、長尺動画の生成や一般的なPCでの動作は保証されません。</p>
+        </article>
       </section>
 
-      <section class="howto">
-        <div class="howto-title"><span class="eyebrow-line"></span><span>はじめかた</span></div>
-        <div class="howto-steps">
-          <div><b>1</b><p><strong>ComfyUIを準備</strong><br>PCにComfyUIと動画生成モデルをインストールします。</p></div>
-          <div><b>2</b><p><strong>APIワークフローを用意</strong><br>ComfyUIで動画ワークフローを作り、API形式で保存します。</p></div>
-          <div><b>3</b><p><strong>接続して生成</strong><br>下のガイドを参考に接続し、ワークフローを貼り付けます。</p></div>
-        </div>
-        <details class="guide-details">
-          <summary>ComfyUIとの接続ガイド</summary>
-          <ol>
-            <li>ComfyUIを起動します（標準アドレスは <code>http://127.0.0.1:8188</code>）。GitHub Pagesなど別のサイトから同じPCへ接続する場合もCORS設定が必要です。</li>
-            <li>ComfyUIの起動コマンドに <code>--enable-cors-header "*"</code> を付けて再起動します。例：ComfyUIのフォルダーで <code>python main.py --enable-cors-header "*"</code>。Windowsで普段使っている起動用 .bat ファイルがある場合は、末尾に同じオプションを追加して起動してください。</li>
-            <li>別のPCから接続する場合に限り、さらに <code>--listen 0.0.0.0</code> を追加し、サイトのComfyUIアドレスをそのPCのローカルIPに変更します。信頼できるネットワークだけで使い、インターネットへ直接公開しないでください。</li>
-            <li>ComfyUIのメニューから「Save (API Format)」を選び、JSONを上の欄に貼り付けます。</li>
-            <li>ワークフロー内のプロンプト入力テキストを <code>{{prompt}}</code> に置き換えます。長さを設定する入力には <code>{{duration_seconds}}</code>、<code>{{frame_count}}</code>（秒数 × FPS）、<code>{{fps}}</code> が使えます。ネガティブ入力には <code>{{negative_prompt}}</code> を使えます。</li>
-            <li>このサイトはGitHub PagesなどのHTTPSで公開できます。ブラウザのローカルネットワーク接続確認が表示されたら許可してください。</li>
-          </ol>
-          <p class="guide-warning">このサイトは動画モデルをホストしません。動画の長さにサイト側の上限はありませんが、長い動画が作れるかはComfyUIのワークフロー、モデルの仕様、PCのメモリ・処理能力に依存します。必要なフレーム数が多い場合は分割生成が必要です。CORSを有効にすると他のウェブサイトからComfyUIへ接続できるため、ComfyUIは信頼できるネットワーク環境でのみ起動してください。</p>
-        </details>
+      <section class="notice">
+        <span class="notice-mark" aria-hidden="true">i</span>
+        <p><strong>実験デモについて</strong><br>生成モデルはブラウザー内で実行されますが、モデルファイルはデモ提供元からダウンロードされます。デモは第三者の教育プロジェクトで、本サイトとは別に運営されています。プロンプトなどの取り扱いは、移動先サイトの説明をご確認ください。</p>
       </section>
     </main>
 
-    <footer><a class="brand footer-brand" href="./"><span class="brand-mark">F</span><span>FRAME<span class="brand-light">/STUDIO</span></span></a><span>オープンソース · 動画はあなたのPCに保存</span><a href="https://github.com/tigerson419-pixel/free-ai-video" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer>
+      <a class="brand footer-brand" href="./"><span class="brand-mark">F</span><span>FRAME<span class="brand-light">/STUDIO</span></span></a>
+      <span>ブラウザーGPUで動かす実験的な動画生成</span>
+      <a href="https://github.com/WebGPU-Video-Diffusion/WebGPU-Video-Diffusion" target="_blank" rel="noopener noreferrer">デモの説明 ↗</a>
+    </footer>
   </body>
 </html>

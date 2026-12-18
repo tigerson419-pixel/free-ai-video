@@ -7,7 +7,7 @@ const copyStatus = document.querySelector("#copy-status");
 const demoSection = document.querySelector("#demo-section");
 const demoFrame = document.querySelector("#video-demo");
 const demoStatus = document.querySelector("#demo-status");
-const demoUrl = "https://webgpu-video-diffusion.github.io/WebGPU-Video-Diffusion/";
+const demoUrl = "https://tigerson419-pixel.github.io/webgpu-video-demo/";
 
 const characterForm = document.querySelector("#character-form");
 const characterName = document.querySelector("#character-name");

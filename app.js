@@ -88,14 +88,6 @@ function renderCharacters() {
       characters = characters.filter((character) => character.name !== button.dataset.delete);
       saveCharacters(characters);
       renderCharacters();
-
-      function updateCharacterSummary() {
-        const summary = buildCharacterSummary(promptInput.value);
-        characterSummary.hidden = !summary;
-        characterSummaryText.textContent = summary;
-      }
-
-      promptInput.addEventListener("input", updateCharacterSummary);
     });
   });
 }
@@ -161,6 +153,14 @@ function buildCharacterSummary(prompt) {
 
 renderCharacters();
 
+function updateCharacterSummary() {
+  const summary = buildCharacterSummary(promptInput.value);
+  characterSummary.hidden = !summary;
+  characterSummaryText.textContent = summary;
+}
+
+promptInput.addEventListener("input", updateCharacterSummary);
+
 copyPromptButton.addEventListener("click", async () => {
   const prompt = promptInput.value.trim();
   if (!prompt) {
@@ -207,8 +207,7 @@ document.querySelectorAll(".example-chip").forEach((button) => {
   });
 });
 
-promptForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+async function startGeneration() {
   const prompt = promptInput.value.trim();
   if (!prompt) {
     promptStatus.textContent = "作りたい動画の内容を入力してください。";
@@ -217,32 +216,43 @@ promptForm.addEventListener("submit", async (event) => {
   }
   updateCharacterSummary();
 
-  let copied = false;
   const enhancedPrompt = buildEnhancedPrompt(prompt);
-  try {
-    await navigator.clipboard.writeText(enhancedPrompt);
-    copied = true;
-  } catch {
-    copied = false;
-  }
+  let copied = false;
 
   demoSection.hidden = false;
-  demoStatus.textContent = copied
-    ? `入力文をコピーしました。長さ設定（${selectedDuration === "unlimited" ? "無制限" : `${selectedDuration}秒`}）はこのデモでは使われず、8フレームで生成されます。生成画面に貼り付けてください。`
-    : `長さ設定は使われず、8フレームで生成されます。入力文をコピーして貼り付けてください。`;
-  promptStatus.textContent = copied
-    ? `入力文をコピーしました。選択した長さ（${selectedDuration === "unlimited" ? "無制限" : `${selectedDuration}秒`}）は反映されず、8フレーム固定です。生成画面に貼り付けて「Generate」を押してください。`
-    : "自動コピーできませんでした。長さは8フレーム固定です。入力文をコピーして、生成画面に貼り付けてください。";
+  demoStatus.textContent = "生成画面を開いています。完了したら、入力欄に貼り付けて「Generate」を押してください。";
+  promptStatus.textContent = "生成画面を開きました。文章のコピーは自動で試みています。";
 
   if (demoFrame.dataset.loaded !== "true") {
     demoFrame.src = demoUrl;
     demoFrame.dataset.loaded = "true";
     demoFrame.addEventListener("load", () => {
-      demoStatus.textContent = copied
-        ? "生成画面を開きました。入力欄に貼り付けて「Generate」を押してください。"
-        : "生成画面を開きました。入力文をコピーして貼り付けてください。";
+      demoStatus.textContent = "生成画面を開きました。入力欄に貼り付けて「Generate」を押してください。";
     }, { once: true });
   }
 
   demoSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  try {
+    await Promise.race([
+      navigator.clipboard.writeText(enhancedPrompt),
+      new Promise((resolve) => setTimeout(resolve, 800))
+    ]);
+    copied = true;
+  } catch {
+    copied = false;
+  }
+
+  if (copied) {
+    promptStatus.textContent = `入力文をコピーしました。長さ設定（${selectedDuration === "unlimited" ? "無制限" : `${selectedDuration}秒`}）は反映されず、8フレーム固定です。`;
+    copyStatus.textContent = "コピーしました。生成画面に貼り付けてください。";
+  } else {
+    promptStatus.textContent = "自動コピーできませんでした。「文章をコピー」ボタンからコピーして貼り付けてください。";
+  }
+}
+
+document.querySelector("#start-demo").addEventListener("click", startGeneration);
+promptForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  startGeneration();
 });

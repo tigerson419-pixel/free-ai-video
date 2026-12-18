@@ -41,7 +41,7 @@
             <input id="server-url" type="url" value="http://127.0.0.1:8188" spellcheck="false" autocomplete="url">
             <button id="connect-button" class="button button-secondary" type="button">接続</button>
           </div>
-          <p class="hint" id="connection-help">ComfyUIを起動し、同じPCのブラウザで接続します。</p>
+          <p class="hint" id="connection-help">ComfyUIをCORS有効で起動し、ブラウザのローカルネットワーク接続を許可してください。</p>
 
           <details class="workflow-details">
             <summary><span>ワークフロー設定</span><span class="summary-help">ComfyUI API JSON を貼り付け</span></summary>
@@ -117,13 +117,14 @@
         <details class="guide-details">
           <summary>ComfyUIとの接続ガイド</summary>
           <ol>
-            <li>ComfyUIを起動します（標準アドレスは <code>http://127.0.0.1:8188</code>）。</li>
-            <li>別のPCから接続する場合は、ComfyUI起動オプションに <code>--listen 0.0.0.0 --enable-cors-header *</code> を追加し、ファイアウォールでアクセスを許可してください。信頼できるネットワーク内でのみ使用してください。</li>
+            <li>ComfyUIを起動します（標準アドレスは <code>http://127.0.0.1:8188</code>）。GitHub Pagesなど別のサイトから同じPCへ接続する場合もCORS設定が必要です。</li>
+            <li>ComfyUIの起動コマンドに <code>--enable-cors-header "*"</code> を付けて再起動します。例：ComfyUIのフォルダーで <code>python main.py --enable-cors-header "*"</code>。Windowsで普段使っている起動用 .bat ファイルがある場合は、末尾に同じオプションを追加して起動してください。</li>
+            <li>別のPCから接続する場合に限り、さらに <code>--listen 0.0.0.0</code> を追加し、サイトのComfyUIアドレスをそのPCのローカルIPに変更します。信頼できるネットワークだけで使い、インターネットへ直接公開しないでください。</li>
             <li>ComfyUIのメニューから「Save (API Format)」を選び、JSONを上の欄に貼り付けます。</li>
             <li>ワークフロー内のプロンプト入力テキストを <code>{{prompt}}</code> に置き換えます。長さを設定する入力には <code>{{duration_seconds}}</code>、<code>{{frame_count}}</code>（秒数 × FPS）、<code>{{fps}}</code> が使えます。ネガティブ入力には <code>{{negative_prompt}}</code> を使えます。</li>
             <li>このサイトはGitHub PagesなどのHTTPSで公開できます。ブラウザのローカルネットワーク接続確認が表示されたら許可してください。</li>
           </ol>
-          <p class="guide-warning">このサイトは動画モデルをホストしません。動画の長さにサイト側の上限はありませんが、長い動画が作れるかはComfyUIのワークフロー、モデルの仕様、PCのメモリ・処理能力に依存します。必要なフレーム数が多い場合は分割生成が必要です。</p>
+          <p class="guide-warning">このサイトは動画モデルをホストしません。動画の長さにサイト側の上限はありませんが、長い動画が作れるかはComfyUIのワークフロー、モデルの仕様、PCのメモリ・処理能力に依存します。必要なフレーム数が多い場合は分割生成が必要です。CORSを有効にすると他のウェブサイトからComfyUIへ接続できるため、ComfyUIは信頼できるネットワーク環境でのみ起動してください。</p>
         </details>
       </section>
     </main>

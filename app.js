@@ -90,8 +90,13 @@ async function connect() {
     showToast("ComfyUIに接続しました。");
   } catch (error) {
     baseUrl = "";
-    setConnection("error", "ComfyUIを起動し、アドレスとCORS設定をご確認ください。");
-    showToast(error.name === "TimeoutError" ? "接続がタイムアウトしました。ComfyUIが起動中か確認してください。" : "接続できません。ComfyUIの起動状態、CORS、ブラウザのローカルネットワーク許可を確認してください。");
+    const help = error.name === "TimeoutError"
+      ? "接続がタイムアウトしました。ComfyUIが起動しているか、入力したアドレスが正しいか確認してください。"
+      : error instanceof TypeError
+        ? "ブラウザが接続を拒否しました。ComfyUIを --enable-cors-header \"*\" 付きで再起動し、ブラウザのローカルネットワーク接続確認が出たら許可してください。"
+        : error.message || "ComfyUIの応答を確認できませんでした。";
+    setConnection("error", help);
+    showToast(help);
   } finally {
     connectButton.disabled = false;
     connectButton.textContent = "接続";
